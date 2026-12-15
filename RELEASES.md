@@ -1,5 +1,9 @@
 # Graphic Teaching Method v0.1.0
 
+**[macOS installation guide](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/blob/main/README.md)** · Quit LearnHarness. In Finder press **Shift + Command + G** and open `~/Library/Application Support/LearnHarness/data/prompts/teacher/`. Back up existing files. Copy the four Markdown files directly here, reopen LearnHarness and enable all four Teacher overrides. Start a new lesson.
+
+**[macOS 安装说明](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/blob/main/README.zh-CN.md)** · 退出 LearnHarness，在访达按 **Shift + Command + G** 打开 `~/Library/Application Support/LearnHarness/data/prompts/teacher/`。先备份已有文件。直接放入四份 Markdown 文件，重新打开应用，在 Teacher 中启用四项覆盖，再新开一节课。
+
 Four Teacher overrides for LearnHarness 0.8.0. They add labeled concept diagrams, optional hover notes, feedback informed by learner confidence and reasoning, interactive demonstrations and source checks for illustrations.
 
 **Install** — Download Graphic-Teaching-Prompts.zip, extract prompts/teacher, then copy each desired file in full into Settings → Agent → System prompts → Teacher. Back up custom text first. Choose Save and activate. Disable each override to restore the default. No plugin is required.

@@ -14,7 +14,7 @@ LearnHarness 的问答节奏很适合边学边验证理解。但只靠文字，�
 
 ## 下载
 
-解压 **Graphic-Teaching-Prompts.zip**，进入 **prompts/teacher/**，按下方说明逐份复制英文 Markdown 全文。也可以从 **Code → Download ZIP** 下载整个仓库，在仓库根目录找到同名文件夹。这个压缩包不需要安装到社区插件目录。
+解压 **Graphic-Teaching-Prompts.zip**，进入 **prompts/teacher/**，macOS 可批量复制四份文件，各平台均可按需粘贴单项全文。也可以从 **Code → Download ZIP** 下载整个仓库，在仓库根目录找到同名文件夹。这个压缩包不需要安装到社区插件目录。
 
 ## 课堂里会发生什么？
 
@@ -28,6 +28,15 @@ LearnHarness 的问答节奏很适合边学边验证理解。但只靠文字，�
 | Images | [55-images.md](prompts/teacher/55-images.md) | 核对论文原图、版本与出处，区分原图、标注图和自绘图。 |
 
 ## 安装与恢复
+
+### 方法一 · macOS 一次复制四份文件
+
+1. 退出 LearnHarness。在访达按 **Shift + Command + G**，输入 `~/Library/Application Support/LearnHarness/data/prompts/teacher/`。如果目录尚不存在，在已有的 LearnHarness **data** 目录下依次新建 **prompts** 和 **teacher**。
+2. 将原有同名文件备份到其他位置。把解压包 **prompts/teacher/** 里的四个 **.md** 文件直接放进去。检查第一个文件的路径末尾为 `data/prompts/teacher/10-planning.md`，避免多套一层文件夹。
+3. 重新打开 LearnHarness，进入 **Settings → Agent → System prompts → Teacher**，逐项检查 Planning、Teaching、Demos 和 Images 的内容并启用覆盖。若某项仍显示默认文本，用方法二单独导入该项。
+4. 新开一节课试用。需要恢复时，关闭对应的覆盖开关，退出应用后再还原备份。
+
+### 方法二 · 各平台按需粘贴
 
 1. 打开 **Settings → Agent → System prompts → Teacher**，先备份自己已有的自定义文本。
 2. 点开表格里的文件，选择 **Raw**，将 Markdown 源码全文复制到对应编辑器，点击 **Save and activate**。每份文件完整替换一个片段，可以按需启用。

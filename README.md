@@ -14,7 +14,7 @@ These overrides ask the teacher to choose a useful representation at the moment 
 
 ## Download
 
-Unzip **Graphic-Teaching-Prompts.zip** and open **prompts/teacher/**. The four English Markdown files are complete replacement segments. Copy their contents into LearnHarness one at a time using the instructions below. You can also use **Code → Download ZIP** and find the same folder inside the repository. Do not install this ZIP as a community plugin.
+Unzip **Graphic-Teaching-Prompts.zip** and open **prompts/teacher/**. The four English Markdown files are complete replacement segments. On macOS you can copy all four files together. On any platform you can paste individual segments. You can also use **Code → Download ZIP** and find the same folder inside the repository. Do not install this ZIP as a community plugin.
 
 ## What changes in a lesson?
 
@@ -28,6 +28,15 @@ For a residual block, the teacher can trace the shortcut and residual branch on 
 | Images | [55-images.md](prompts/teacher/55-images.md) | Prefer closely matched sources, check figure variants and distinguish original figures from sketches. |
 
 ## Install and revert
+
+### Option A · Copy all four files on macOS
+
+1. Quit LearnHarness. In Finder press **Shift + Command + G** and enter `~/Library/Application Support/LearnHarness/data/prompts/teacher/`. If needed, create **prompts/teacher** inside the existing LearnHarness **data** folder.
+2. Back up any matching files outside this folder. Copy the four **.md** files from the extracted **prompts/teacher/** directly here. The first file should end in `data/prompts/teacher/10-planning.md`.
+3. Relaunch LearnHarness. Under **Settings → Agent → System prompts → Teacher**, check Planning, Teaching, Demos and Images. Enable each override. If an editor still shows the default, use Option B for that segment.
+4. Start a new session. To revert, disable the overrides and restore any backups with the app closed.
+
+### Option B · Paste individual segments on any platform
 
 1. Open **Settings → Agent → System prompts → Teacher**. Back up any existing custom text.
 2. Open a file above in GitHub, choose **Raw**, then copy the entire Markdown source into the corresponding editor. Choose **Save and activate**. Each file replaces one segment. Apply only the segments you want.
