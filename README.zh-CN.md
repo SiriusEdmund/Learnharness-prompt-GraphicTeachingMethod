@@ -1,0 +1,39 @@
+# LearnHarness 图形化教学提示词
+
+[English](README.md) · **简体中文**
+
+适用于 [LearnHarness](https://github.com/amosblomqvist/learnharness) **0.8.0** 的四份 Teacher 提示词。保留「预测 → 讲解 → 检测」的节奏，把图解、实验和知识关系融入课堂。四份提示词可以独立使用，无需安装插件。
+
+## 课堂里会发生什么？
+
+以残差块为例，老师可以在同一张图中标出捷径与残差分支，再问两路张量形状不一致时会发生什么。答错后，老师会结合所选答案、信心和你主动提供的思考过程，判断卡在哪一步。计算失误可以简短纠正，概念混淆可以用反例辨析。是否换一种讲法由具体困难决定。
+
+| Teacher 设置项 | 完整覆盖稿 | 主要改动 |
+| --- | --- | --- |
+| Planning | [10-planning.md](prompts/teacher/10-planning.md) | 保留 Plan 的前置依赖，用课堂关系图补充其他联系，并为节点添加速览注释。 |
+| Teaching | [20-teaching.md](prompts/teacher/20-teaching.md) | 定位理解缺口，把迁移性问题融入当前讲解。 |
+| Demos | [50-demos.md](prompts/teacher/50-demos.md) | 按内容选择简图、精确配图、动画或参数实验。 |
+| Images | [55-images.md](prompts/teacher/55-images.md) | 核对论文原图、版本与出处，区分原图、标注图和自绘图。 |
+
+## 安装与恢复
+
+1. 打开 **Settings → Agent → System prompts → Teacher**，先备份自己已有的自定义文本。
+2. 点开表格里的文件，选择 **Raw**，将 Markdown 源码全文复制到对应编辑器，点击 **Save and activate**。每份文件完整替换一个片段，可以按需启用。
+3. 新开教学会话，试着问「用一张标明关系的图解释 ResNet 单元，每次只检查一个理解点」。
+4. 关闭覆盖开关即可恢复内置内容。此前的自定义文本需从备份恢复。升级 LearnHarness 前，建议与新版默认提示词对比。
+
+## 可选的 Concept Atlas 联动
+
+在 Mermaid 代码块内用注释为节点添加简短说明。插件可在悬停时读取它。不同课堂图中请沿用同一概念名称。
+
+```mermaid
+graph TD
+  A["残差块"] -->|包含| B["捷径"]
+  %% atlas B: 捷径把输入绕过残差分支，送到相加的位置。
+```
+
+提示词只能引导模型。联网研究、查看原图和生成演示的能力取决于 LearnHarness 已启用的工具。仅有来源链接时，仍需区分是否实际核验过图像。
+
+## 来源与许可
+
+本项目于 2026-12-15 修改自 Amos Blomqvist 及贡献者的 [LearnHarness v0.8.0 Teacher 提示词](https://github.com/amosblomqvist/learnharness/tree/v0.8.0/src/agent/prompts/teacher)。上表列出了各文件的变化，沿用 [AGPL-3.0-only](LICENSE)。
