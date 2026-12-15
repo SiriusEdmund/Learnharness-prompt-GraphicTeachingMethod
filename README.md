@@ -4,6 +4,18 @@
 
 Four editable Teacher prompts for [LearnHarness](https://github.com/amosblomqvist/learnharness) **0.8.0**. Keep the prediction → explanation → check rhythm while making mechanisms and relationships visible. The prompts work independently of any community plugin.
 
+[Download the four prompts](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/raw/refs/heads/main/Graphic-Teaching-Prompts.zip) · [Release notes](RELEASES.md) · [Concept Atlas](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas)
+
+## Why these prompts?
+
+LearnHarness makes it easy to predict, answer and get feedback. When a lesson relies heavily on text, it can still be hard to picture a moving convolution window or see how one idea depends on another. Getting several checks right can leave you with a set of facts and no clear picture of how they fit together.
+
+These overrides ask the teacher to choose a useful representation at the moment it helps. A published figure can clarify a network architecture, a simple sketch can explain a formula, and a slider can show what stride changes. A short question then tests the idea in context. The teacher can stay with the same example after a wrong answer and explain only the missing step.
+
+## Download
+
+Unzip **Graphic-Teaching-Prompts.zip** and open **prompts/teacher/**. The four English Markdown files are complete replacement segments. Copy their contents into LearnHarness one at a time using the instructions below. You can also use **Code → Download ZIP** and find the same folder inside the repository. Do not install this ZIP as a community plugin.
+
 ## What changes in a lesson?
 
 For a residual block, the teacher can trace the shortcut and residual branch on one diagram, then ask what changes if their shapes differ. If a learner misses the check, the teacher considers the chosen answer, confidence and any reasoning the learner shared. A calculation slip may need one correction. A mistaken assumption may benefit from a contrasting example. Changing the teaching medium is optional.

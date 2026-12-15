@@ -4,6 +4,18 @@
 
 适用于 [LearnHarness](https://github.com/amosblomqvist/learnharness) **0.8.0** 的四份 Teacher 提示词。保留「预测 → 讲解 → 检测」的节奏，把图解、实验和知识关系融入课堂。四份提示词可以独立使用，无需安装插件。
 
+[下载四份提示词](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/raw/refs/heads/main/Graphic-Teaching-Prompts.zip) · [版本说明](RELEASES.md) · [配套知识地图插件](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas)
+
+## 为什么做这套提示词？
+
+LearnHarness 的问答节奏很适合边学边验证理解。但只靠文字，读者很难想象卷积窗口如何移动。即使连续答对几道题，也可能说不清相邻概念为什么有关联。
+
+这套提示词让老师根据知识点选择表达方式。看网络结构时优先核对论文原图，理解公式时可以画一张简图，研究步幅变化时可以做一个带滑块的实验。小问题穿插在讲解中，答错后先判断疑问出在哪一步，再决定是否换一种讲法。
+
+## 下载
+
+解压 **Graphic-Teaching-Prompts.zip**，进入 **prompts/teacher/**，按下方说明逐份复制英文 Markdown 全文。也可以从 **Code → Download ZIP** 下载整个仓库，在仓库根目录找到同名文件夹。这个压缩包不需要安装到社区插件目录。
+
 ## 课堂里会发生什么？
 
 以残差块为例，老师可以在同一张图中标出捷径与残差分支，再问两路张量形状不一致时会发生什么。答错后，老师会结合所选答案、信心和你主动提供的思考过程，判断卡在哪一步。计算失误可以简短纠正，概念混淆可以用反例辨析。是否换一种讲法由具体困难决定。
