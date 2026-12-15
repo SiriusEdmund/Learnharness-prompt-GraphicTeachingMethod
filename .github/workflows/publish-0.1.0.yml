@@ -1,0 +1,41 @@
+name: Publish Graphic Teaching Method v0.1.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-0.1.0.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-v0.1.0
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check distribution files
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          unzip -tq Graphic-Teaching-Prompts.zip
+          for f in prompts/teacher/*.md LICENSE; do unzip -p Graphic-Teaching-Prompts.zip "$f" | cmp "$f" -; done
+      - name: Publish and verify release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view v0.1.0 >/dev/null 2>&1; then
+            gh release create v0.1.0 --target "$GITHUB_SHA" --title "Graphic Teaching Method v0.1.0" --notes-file RELEASES.md Graphic-Teaching-Prompts.zip SHA256SUMS
+          fi
+          gh release download v0.1.0 --dir "$RUNNER_TEMP/assets"
+          cd "$RUNNER_TEMP/assets"
+          cmp SHA256SUMS "$GITHUB_WORKSPACE/SHA256SUMS"
+          sha256sum -c SHA256SUMS
