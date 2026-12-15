@@ -1,10 +1,10 @@
 # LearnHarness 图形化教学提示词
 
-[English](README.md) · **简体中文**
+[English](README.md) · **简体中文** · [查看正式版 v0.1.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.1.0)
 
 适用于 [LearnHarness](https://github.com/amosblomqvist/learnharness) **0.8.0** 的四份 Teacher 提示词。保留「预测 → 讲解 → 检测」的节奏，把图解、实验和知识关系融入课堂。四份提示词可以独立使用，无需安装插件。
 
-[下载四份提示词](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/raw/refs/heads/main/Graphic-Teaching-Prompts.zip) · [版本说明](RELEASES.md) · [配套知识地图插件](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas)
+[下载四份提示词](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/download/v0.1.0/Graphic-Teaching-Prompts.zip) · [版本说明](RELEASES.md) · [配套知识地图插件](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas)
 
 ## 为什么做这套提示词？
 

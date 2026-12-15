@@ -1,10 +1,10 @@
 # LearnHarness · Graphic Teaching Method
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [Release v0.1.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.1.0)
 
 Four editable Teacher prompts for [LearnHarness](https://github.com/amosblomqvist/learnharness) **0.8.0**. Keep the prediction → explanation → check rhythm while making mechanisms and relationships visible. The prompts work independently of any community plugin.
 
-[Download the four prompts](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/raw/refs/heads/main/Graphic-Teaching-Prompts.zip) · [Release notes](RELEASES.md) · [Concept Atlas](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas)
+[Download the four prompts](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/download/v0.1.0/Graphic-Teaching-Prompts.zip) · [Release notes](RELEASES.md) · [Concept Atlas](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas)
 
 ## Why these prompts?
 
