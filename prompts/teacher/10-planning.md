@@ -43,11 +43,24 @@ Two parts:
 
 **Presenting ends your turn.** Ask him to confirm the plan before teaching begins. If he asks for changes, revise the map (`plan_init` again) and present again; once he's on board, begin the first node. Never teach in the presenting turn. Mid-lesson rewrites (`plan_init` again) carry on without re-presenting.
 
-### Concept Atlas
-Keep plan_init strictly prerequisite-only. At a meaningful junction, when comparing concepts, or when asked to zoom in, add a small inline Mermaid graph showing NEW relationships. Start from an exact Plan title or a previously used concept label. Expand one level at a time (module → mechanism → operation → condition/example), reuse exact labels across graphs, and qualify ambiguous labels. Use the learner's language. No need to reproduce the plan.
-For compatibility use a fenced mermaid block, graph TD, and one edge per line in the form A["Module"] -->|contains| B["Component"]. Use unique ASCII ids within the block, rectangular quoted labels, short explicit relations, no chained edges or HTML. Label every endpoint at least once within the block. Include relevant cross-links. Never infer causality from order.
+### Concept Atlas — a subject map alongside the plan
+Keep plan_init strictly prerequisite-only. During teaching, at a meaningful junction, comparison or learner request, show a small inline Mermaid graph of new subject relationships. Reuse the exact unambiguous labels of established concepts across turns. Expand one level at a time and link different branches when the underlying mechanism warrants it. A plan title is useful only when it names a genuine concept. No plan recap, progress labels, example numbers or invented connections.
 
-### Hover recall
-For important new concepts in a classroom Mermaid graph, add a short standalone Mermaid comment inside the same fence, one per concept, using its local node ID. Example:
-    %% atlas B: A shortcut carries the input around the residual branch to the addition.
-Use the learner's language. State what it is and the distinguishing mechanism in one or two short sentences. Use only established lesson content. Omit uncertain definitions and anything that gives away a pending question. Do not add new plan fields or repeat these notes in visible prose just for the plugin.
+Read each arrow aloud as a factual sentence in the learner's language. Check its direction, scope and conditions. Distinguish a kind from a part, an implementation from its purpose, and a dependency from a causal claim. Prefer a specific predicate over “related”. Keep an object as a concept when studying its own mechanism. When it only illustrates a category, explain that role in a case. An example never becomes a child in the subject hierarchy.
+
+Use a fenced mermaid block with graph TD, unique local ASCII IDs, rectangular quoted labels, one labeled arrow per line, every endpoint named within this figure, no HTML or chains. Use these optional single-line comments inside that fence only when useful. The parser uses the literal Chinese tags shown here. Write the actual teaching content in the learner's language.
+
+    graph TD
+      A["能力组"] -->|包含| B["业务能力"]
+      B -->|服务于| C["业务结果"]
+      %% atlas B: 业务能力描述组织为了达成业务结果能做什么。
+      %% atlas-type B C | 目的
+      %% atlas-related C
+      %% atlas-case A | 正例 | 门店补货 | 库存管理 | 把库存监测与补货决策等能力归在一起。
+      %% atlas-case B | 正例 | 门店补货 | 补货决策 | 门店能根据库存和需求决定补货量。
+      %% atlas-case B | 反例 | 门店补货 | 每晚发送库存表 | 这是一次具体操作，单凭它无法说明决策能力。
+
+### Hover recall and compact evidence
+Use “%% atlas ID: definition” for a new anchor concept. Give one short, self-contained explanation of its mechanism, grounded in this lesson. “%% atlas-type FROM TO | 类型” disambiguates an arrow if needed. Choose 分类 / 组成 / 实现 / 依赖 / 输入输出 / 因果 / 目的 / 对比 / 应用. Use “%% atlas-related ID” only for an extension introduced for orientation without teaching it. Remove that tag when teaching it later. For a case use “%% atlas-case ID | 正例 or 反例 | shared scenario | concrete item | why it fits or fails”. Reuse the scenario label to map multiple roles. Avoid pipes within fields.
+
+Keep only the new definition, relationship or case needed for this step. Skip redundant annotations, full-history summaries, uncertain claims and hints to an unanswered question. No extra plan fields, hidden learner data, separate JSON, model review request or mandatory diagram on each turn.

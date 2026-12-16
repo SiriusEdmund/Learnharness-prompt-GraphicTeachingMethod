@@ -1,10 +1,12 @@
 # LearnHarness 图形化教学提示词
 
-[English](README.md) · **简体中文** · [查看正式版 v0.1.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.1.0)
+[English](README.md) · **简体中文** · [v0.2.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.2.0) · [查看此前正式版 v0.1.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.1.0)
 
 适用于 [LearnHarness](https://github.com/amosblomqvist/learnharness) **0.8.0** 的四份 Teacher 提示词。保留「预测 → 讲解 → 检测」的节奏，把图解、实验和知识关系融入课堂。四份提示词可以独立使用，无需安装插件。
 
-[下载四份提示词](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/download/v0.1.0/Graphic-Teaching-Prompts.zip) · [版本说明](RELEASES.md) · [配套知识地图插件](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas)
+[下载四份提示词](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/download/v0.2.0/Graphic-Teaching-Prompts.zip) · [版本说明](RELEASES.md) · [配套知识地图插件](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas)
+
+**从 v0.1.0 升级** · 先备份自定义内容，合并个人修改后只替换 **prompts/teacher/** 中的 **10-planning.md** 和 **20-teaching.md**。演示和图片提示词未改动。
 
 ## 为什么做这套提示词？
 
@@ -45,11 +47,14 @@ LearnHarness 的问答节奏很适合边学边验证理解。但只靠文字，�
 
 ## 可选的 Concept Atlas 联动
 
+本次升级仅需替换 Planning 和 Teaching。主图用带方向的关系词组织概念。具体案例用同名场景归组，包含正例、反例和判断理由。Concept Atlas 0.6.0 可读取以下注释。
+
 在 Mermaid 代码块内用注释为节点添加简短说明。插件可在悬停时读取它。不同课堂图中请沿用同一概念名称。
 
 ```mermaid
 graph TD
   A["残差块"] -->|包含| B["捷径"]
+  %% atlas-case B | 正例 | 残差块计算 | 恒等捷径 | 当形状匹配时，输入可以原样参与相加。
   %% atlas B: 捷径把输入绕过残差分支，送到相加的位置。
 ```
 
@@ -57,4 +62,4 @@ graph TD
 
 ## 来源与许可
 
-本项目于 2026-12-15 修改自 Amos Blomqvist 及贡献者的 [LearnHarness v0.8.0 Teacher 提示词](https://github.com/amosblomqvist/learnharness/tree/v0.8.0/src/agent/prompts/teacher)。上表列出了各文件的变化，沿用 [AGPL-3.0-only](LICENSE)。
+本项目于 2026-12-16 修改自 Amos Blomqvist 及贡献者的 [LearnHarness v0.8.0 Teacher 提示词](https://github.com/amosblomqvist/learnharness/tree/v0.8.0/src/agent/prompts/teacher)。上表列出了各文件的变化，沿用 [AGPL-3.0-only](LICENSE)。

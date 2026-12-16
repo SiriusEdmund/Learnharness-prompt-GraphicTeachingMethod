@@ -1,0 +1,48 @@
+name: Publish Graphic Teaching Method v0.2.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-0.2.0.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-v0.2.0
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check distribution files
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          unzip -tq Graphic-Teaching-Prompts.zip
+          for f in prompts/teacher/*.md LICENSE; do unzip -p Graphic-Teaching-Prompts.zip "$f" | cmp "$f" -; done
+      - name: Publish and verify release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sed '/^<!-- history -->/,$d' RELEASES.md > "$RUNNER_TEMP/notes.md"
+          if ! gh release view v0.2.0 >/dev/null 2>&1; then
+            gh release create v0.2.0 --target "$GITHUB_SHA" --title "Graphic Teaching Method v0.2.0" --notes-file "$RUNNER_TEMP/notes.md" Graphic-Teaching-Prompts.zip SHA256SUMS
+          fi
+          gh release view v0.2.0 --json body --jq .body > "$RUNNER_TEMP/published.md"
+          grep -Fq '## 中文说明' "$RUNNER_TEMP/published.md"
+          grep -Fq '## English' "$RUNNER_TEMP/published.md"
+          grep -Fq 'https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/download/v0.2.0/Graphic-Teaching-Prompts.zip' "$RUNNER_TEMP/published.md"
+          gh release download v0.2.0 --dir "$RUNNER_TEMP/assets"
+          cd "$RUNNER_TEMP/assets"
+          cmp SHA256SUMS "$GITHUB_WORKSPACE/SHA256SUMS"
+          sha256sum -c SHA256SUMS
+          curl -fsSL --retry 4 --retry-all-errors 'https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/download/v0.2.0/Graphic-Teaching-Prompts.zip' -o "$RUNNER_TEMP/public.zip"
+          cmp "$RUNNER_TEMP/public.zip" 'Graphic-Teaching-Prompts.zip'

@@ -1,10 +1,12 @@
 # LearnHarness · Graphic Teaching Method
 
-**English** · [简体中文](README.zh-CN.md) · [Release v0.1.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.1.0)
+**English** · [简体中文](README.zh-CN.md) · [v0.2.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.2.0) · [Previous release v0.1.0](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/tag/v0.1.0)
 
 Four editable Teacher prompts for [LearnHarness](https://github.com/amosblomqvist/learnharness) **0.8.0**. Keep the prediction → explanation → check rhythm while making mechanisms and relationships visible. The prompts work independently of any community plugin.
 
-[Download the four prompts](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/download/v0.1.0/Graphic-Teaching-Prompts.zip) · [Release notes](RELEASES.md) · [Concept Atlas](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas)
+[Download the four prompts](https://github.com/SiriusEdmund/Learnharness-prompt-GraphicTeachingMethod/releases/download/v0.2.0/Graphic-Teaching-Prompts.zip) · [Release notes](RELEASES.md) · [Concept Atlas](https://github.com/SiriusEdmund/LearnHarness-Concept-Atlas)
+
+**Upgrade from v0.1.0** · Back up custom text. Replace only **10-planning.md** and **20-teaching.md** in **prompts/teacher/**. Merge any personal edits first. Demos and Images are unchanged.
 
 ## Why these prompts?
 
@@ -45,11 +47,14 @@ For a residual block, the teacher can trace the shortcut and residual branch on 
 
 ## Optional Concept Atlas integration
 
+Only Planning and Teaching changed. Concept Atlas 0.6.0 reads case annotations alongside subject relationships. Reuse the scenario label across concepts. Use 正例 for a positive example and 反例 for a counterexample.
+
 A Mermaid comment binds a short recall note to a local node ID. The companion plugin can show it on hover. Keep labels consistent across diagrams.
 
 ```mermaid
 graph TD
   A["Residual block"] -->|contains| B["Shortcut"]
+  %% atlas-case B | 正例 | Residual block | Identity shortcut | Matching shapes allow direct addition.
   %% atlas B: The shortcut carries input around the residual branch to the addition.
 ```
 
@@ -57,4 +62,4 @@ These prompts guide model behavior. Web research, image inspection and demos dep
 
 ## Origin and license
 
-Modified on 2026-12-15 from the [LearnHarness v0.8.0 Teacher prompts](https://github.com/amosblomqvist/learnharness/tree/v0.8.0/src/agent/prompts/teacher) by Amos Blomqvist and contributors. The table above describes the changes. Distributed under [AGPL-3.0-only](LICENSE).
+Modified on 2026-12-16 from the [LearnHarness v0.8.0 Teacher prompts](https://github.com/amosblomqvist/learnharness/tree/v0.8.0/src/agent/prompts/teacher) by Amos Blomqvist and contributors. The table above describes the changes. Distributed under [AGPL-3.0-only](LICENSE).
